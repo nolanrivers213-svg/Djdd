@@ -1,12 +1,23 @@
-import SwiftUI
+// swift-tools-version: 5.9
+import PackageDescription
+import AppleProductTypes
 
-/// App entry point. Rename this struct to match your app if you like — the
-/// `@main` attribute is what matters, not the name.
-@main
-struct AppNameApp: App {
-  var body: some Scene {
-    WindowGroup {
-      ContentView()
-    }
-  }
-}
+let package = Package(
+    name: "RequestTracker",
+    platforms: [.iOS("17.0")],
+    products: [
+        .iOSApplication(
+            name: "RequestTracker",
+            targets: ["AppModule"],
+            bundleIdentifier: "com.example.requesttracker",
+            displayVersion: "1.0",
+            bundleVersion: "1",
+            appIcon: .placeholder(icon: .gift),
+            accentColor: .presetColor(.red),
+            supportedDeviceFamilies: [.phone, .pad],
+            supportedInterfaceOrientations: [.portrait],
+            capabilities: [.faceID(purposeString: "Unlock your requests with Face ID.")]
+        )
+    ],
+    targets: [.executableTarget(name: "AppModule", path: "Sources")]
+)
